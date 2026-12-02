@@ -1,3 +1,10 @@
+## 1.1.3
+
+* Resolve the self-hosted bundle's asset root and script URL against
+  `document.baseURI` so the JS/WASM engine resources load correctly on nested
+  `PathUrlStrategy` routes, deep links, and subpath deployments. No API
+  changes.
+
 ## 1.1.2
 
 * Updated the self-hosted `dynamsoft-barcode-reader-bundle` from 11.6.3200 to

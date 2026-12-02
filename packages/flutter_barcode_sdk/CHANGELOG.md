@@ -1,3 +1,12 @@
+## 5.4.3
+
+* Web: fix loading of the self-hosted Dynamsoft Barcode Reader bundle on
+  nested routes and deep links when using `PathUrlStrategy`, and on apps
+  deployed under a subpath. Asset URLs are now resolved against
+  `document.baseURI`. No API changes.
+* Requires `flutter_barcode_sdk_web` ^1.1.3. All other platform packages are
+  unchanged from 5.4.2.
+
 ## 5.4.2
 
 * Updated the bundled Dynamsoft Barcode Reader SDK for desktop from 11.6.5000
