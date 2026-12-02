@@ -4,6 +4,7 @@ import 'dart:typed_data';
 
 import 'package:web/web.dart' as web;
 
+import 'asset_paths.dart';
 import 'utils.dart';
 
 /// Browser implementation backed by the self-hosted Dynamsoft Barcode Reader
@@ -38,14 +39,14 @@ external String _jsStringOf(JSAny? value);
 /// This class provides methods for initializing the barcode reader, configuring settings,
 /// and decoding barcodes from various sources (file, buffer).
 class BarcodeManager {
-  /// Root directory of the self-hosted Dynamsoft Barcode Reader bundle as
-  /// served by Flutter's asset system. The engine derives its versioned
-  /// resource directories (`dynamsoft-barcode-reader-bundle@<version>/dist/`)
-  /// from this root, mirroring the packaged npm layout.
-  static const _assetRoot =
-      'assets/packages/flutter_barcode_sdk_web/assets/dbr/';
-  static const _bundleUrl =
-      '${_assetRoot}dynamsoft-barcode-reader-bundle@11.6.5000/dist/dbr.bundle.js';
+  /// Resolved root directory of the self-hosted Dynamsoft Barcode Reader
+  /// bundle against `document.baseURI`, ensuring `<base href>` is respected
+  /// on nested `PathUrlStrategy` routes and subpath deployments.
+  static String get _resolvedAssetRoot =>
+      resolveAssetRoot(web.document.baseURI);
+
+  static String get _resolvedBundleUrl =>
+      resolveBundleUrl(web.document.baseURI);
 
   /// The `CaptureVisionRouter` instance, kept untyped: the bundle's
   /// namespaces are null-prototype objects that Dart interop type checks
@@ -65,7 +66,7 @@ class BarcodeManager {
       final completion = Completer<void>();
       final script = web.HTMLScriptElement()
         ..async = true
-        ..src = _bundleUrl;
+        ..src = _resolvedBundleUrl;
       script.addEventListener(
         'load',
         ((web.Event _) => completion.complete()).toJS,
@@ -89,7 +90,7 @@ class BarcodeManager {
       if (paths != null) {
         // Must be set before the WASM engine loads: the worker and the model,
         // template, and parser resources are fetched relative to this root.
-        _set(paths, 'rootDirectory', _assetRoot.toJS);
+        _set(paths, 'rootDirectory', _resolvedAssetRoot.toJS);
         return;
       }
       if (DateTime.now().isAfter(deadline)) {
