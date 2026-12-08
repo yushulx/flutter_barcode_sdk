@@ -16,7 +16,7 @@ Pod::Spec.new do |s|
   s.source_files = 'flutter_barcode_sdk_ios/Sources/flutter_barcode_sdk_ios/**/*'
   s.dependency 'Flutter'
   s.platform = :ios, '13.0'
-  s.dependency 'DynamsoftBarcodeReaderBundle', '11.6.4000'
+  s.dependency 'DynamsoftBarcodeReaderBundle', '11.6.5000'
   s.pod_target_xcconfig = { 'DEFINES_MODULE' => 'YES', 'EXCLUDED_ARCHS[sdk=iphonesimulator*]' => 'i386' }
   s.swift_version = '5.0'
 end

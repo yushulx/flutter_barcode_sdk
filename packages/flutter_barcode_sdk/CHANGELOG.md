@@ -5,8 +5,13 @@
   up with the desktop packages that already shipped 11.6.60 in 5.4.2. The
   static `autoDispose()` rename to `disposeWasm()` does not affect the plugin,
   which never called it; results gain `isInverted`.
-* Requires `flutter_barcode_sdk_web` ^1.1.4. Android (11.6.4000), iOS and the
-  desktop packages are unchanged from 5.4.2.
+* Android and iOS: updated the Dynamsoft Barcode Reader SDK from 11.6.4000 to
+  11.6.5000, the newest release published to the Dynamsoft Maven repository
+  and CocoaPods. 11.6.6000 is not published for mobile yet, so those two
+  platforms stay one patch behind desktop (11.6.6000) and web (11.6.6000).
+* Requires `flutter_barcode_sdk_web` ^1.1.4, `flutter_barcode_sdk_android`
+  ^1.0.4 and `flutter_barcode_sdk_ios` ^1.0.7. The desktop packages are
+  unchanged from 5.4.2.
 
 ## 5.4.3
 

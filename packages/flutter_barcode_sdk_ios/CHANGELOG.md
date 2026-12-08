@@ -1,3 +1,9 @@
+## 1.0.7
+
+* Updated the Dynamsoft Barcode Reader SDK from 11.6.4000 to 11.6.5000 on both
+  integration paths (Swift Package Manager and CocoaPods), the newest release
+  published to CocoaPods. 11.6.6000 is not on the pod trunk yet.
+
 ## 1.0.6
 
 * Updated the Dynamsoft Barcode Reader SDK from 11.6.1000 to 11.6.4000 on both
