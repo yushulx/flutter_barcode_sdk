@@ -1,3 +1,12 @@
+## 1.1.4
+
+* Updated the self-hosted `dynamsoft-barcode-reader-bundle` from 11.6.5000 to
+  11.6.6000, now that the patch release is on npm. The static
+  `CaptureVisionRouter.autoDispose()` is renamed `disposeWasm()` — the plugin
+  never called it, so nothing breaks here — barcode results gain
+  `isInverted`, and the camera gains `torchMode` / `setTorchMode()`.
+  `EnumPresetTemplate` still has 17 entries.
+
 ## 1.1.3
 
 * Resolve the self-hosted bundle's asset root and script URL against

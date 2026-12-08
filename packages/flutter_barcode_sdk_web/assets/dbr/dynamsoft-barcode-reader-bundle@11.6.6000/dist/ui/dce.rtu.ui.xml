@@ -1,0 +1,15 @@
+<!--
+  This file is essentially an **HTML** file; you can use any valid HTML syntax.
+  You can click on the XML icon in the bottom right corner of VS Code to switch to HTML mode highlighting.
+  Document: https://www.dynamsoft.com/barcode-reader/docs/core/programming/features/ui-customization-js.html?lang=js
+-->
+<Include src="https://cdn.jsdelivr.net/npm/dynamsoft-barcode-reader-bundle@11.6.5000/dist/ui/dce.ui.v5.xml"></Include>
+<script>
+  (()=>{ // wrapper to avoid conflicts when apply many times
+    const camera = document.currentScript.currentDMCamera;
+    const ui = camera.ui;
+    ui.querySelector('.dm-camera-mn-torch')?.remove();
+    ui.querySelector('.dm-camera-mn-resolution-box')?.remove();
+    ui.querySelector('.dm-camera-mn-camera-switch')?.remove();
+  })();
+</script>

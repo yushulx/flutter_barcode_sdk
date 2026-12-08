@@ -1,3 +1,13 @@
+## 5.4.4
+
+* Web: updated the self-hosted Dynamsoft Barcode Reader JS/WASM bundle from
+  11.6.5000 to 11.6.6000. The release is now on npm, so the web half catches
+  up with the desktop packages that already shipped 11.6.60 in 5.4.2. The
+  static `autoDispose()` rename to `disposeWasm()` does not affect the plugin,
+  which never called it; results gain `isInverted`.
+* Requires `flutter_barcode_sdk_web` ^1.1.4. Android (11.6.4000), iOS and the
+  desktop packages are unchanged from 5.4.2.
+
 ## 5.4.3
 
 * Web: fix loading of the self-hosted Dynamsoft Barcode Reader bundle on

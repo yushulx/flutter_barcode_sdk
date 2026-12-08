@@ -9,7 +9,7 @@ const String assetRoot =
 
 /// Path to the Dynamsoft Barcode Reader JS bundle relative to [assetRoot].
 const String bundleRelativePath =
-    'dynamsoft-barcode-reader-bundle@11.6.5000/dist/dbr.bundle.js';
+    'dynamsoft-barcode-reader-bundle@11.6.6000/dist/dbr.bundle.js';
 
 /// Resolves [assetRoot] against [baseUri] (typically `document.baseURI`) so
 /// the SDK fetches its Web Worker, WASM, and model files relative to
