@@ -87,3 +87,6 @@ gets the full 100 MB pub.dev size limit independently.
 ## License
 
 See [LICENSE](LICENSE).
+
+## Tutorial
+[How I Built flutter_barcode_sdk: One Flutter Codebase, Six Platforms](https://yushulx.me/posts/flutter-barcode-sdk-one-codebase-six-platforms/)
